@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.12.12412.261 stable
+VisualStudioVersion = 18.12.12412.261
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SantasToolbox", "SantasToolbox\SantasToolbox.csproj", "{460D6357-486B-48A0-A952-A7015BFCB906}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SantasToolBoxTests", "SantasToolBoxTests\SantasToolBoxTests.csproj", "{29B87691-90DB-41C8-9D19-4B8EE5D9741C}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Day_Template", "Day_Template\Day_Template.csproj", "{5BDABAFF-024D-45D2-BEF1-82AA17850418}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_1", "Day_1\Day_1.csproj", "{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -55,6 +57,18 @@ Global
 		{5BDABAFF-024D-45D2-BEF1-82AA17850418}.Release|x64.Build.0 = Release|Any CPU
 		{5BDABAFF-024D-45D2-BEF1-82AA17850418}.Release|x86.ActiveCfg = Release|Any CPU
 		{5BDABAFF-024D-45D2-BEF1-82AA17850418}.Release|x86.Build.0 = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|x64.Build.0 = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Debug|x86.Build.0 = Debug|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|x64.ActiveCfg = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|x64.Build.0 = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|x86.ActiveCfg = Release|Any CPU
+		{7CDAFDA3-C5DA-4EA2-AB72-7E3F583C5EB7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
