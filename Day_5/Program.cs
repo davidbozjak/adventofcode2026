@@ -20,37 +20,16 @@ Console.WriteLine($"Part 2: {distinctValues.Sum()}");
 
 Func<string, string> CreateFunc(string input)
 {
-    if (input == "bksp")
-        return Backspace;
-    else if (input == "oct")
-        return ToOct;
-    else if (input.Contains("->")) {
-        var parts = input.Split(["->", " "], StringSplitOptions.RemoveEmptyEntries);
-
-        if (parts.Length != 2)
-            throw new Exception();
-
-        return current => Replace(parts[0], parts[1], current);
-    }
-    else if (input.Contains("*"))
+    return input switch
     {
-        if (input.Length != 2) throw new Exception();
-
-        var digit = input[1] - '0';
-
-        return current => Multiply(digit, current);
-    }
-    else if (input.Contains("/"))
-    {
-        if (input.Length != 2) throw new Exception();
-
-        var digit = input[1] - '0';
-
-        return current => Divide(digit, current);
-    }
-    else if (input.Length == 1) 
-        return current => Insert(input, current);
-    else throw new Exception();
+        "bksp" => Backspace,
+        "oct" => ToOct,
+        var s when s.Contains("->") => current => Replace(s[0], s[3], current),
+        var s when s[0] == '*' => current => Multiply(s[1] - '0', current),
+        var s when s[0] == '/' => current => Divide(s[1] - '0', current),
+        { Length: 1 } => current => Insert(input[0], current),
+        _ => throw new Exception()
+    };
 }
 
 void RecursiveSearch(string current, int depth, int maxDepth)
@@ -68,7 +47,7 @@ void RecursiveSearch(string current, int depth, int maxDepth)
     }
 }
 
-static string Insert(string btn, string current)
+static string Insert(char btn, string current)
 {
     if (current.Length == 4)
         return current;
@@ -99,7 +78,7 @@ static string Divide(long devisor, string current)
     return result.ToString();
 }
 
-static string Replace(string from, string to, string current)
+static string Replace(char from, char to, string current)
 {
     if (current.Length == 0) 
         current = "0";
