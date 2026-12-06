@@ -32,6 +32,14 @@ public class UniqueFactory<T, U>
         return this.allCreatedInstances[identifier];
     }
 
+    public U? GetInstanceOrDeafult(T identifier)
+    {
+        if (!InstanceForIdentifierExists(identifier))
+            return default(U);
+
+        return this.allCreatedInstances[identifier];
+    }
+
     public bool InstanceForIdentifierExists(T identifier)
         => this.allCreatedInstances.ContainsKey(identifier);
 
