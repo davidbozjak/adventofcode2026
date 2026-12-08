@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_6", "Day_6\Day_6.csproj
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_7", "Day_7\Day_7.csproj", "{24014388-1031-4B6A-9AF8-2423479B4419}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Day_8", "Day_8\Day_8.csproj", "{39293EA5-EA70-4AB3-9518-AFA25A070C75}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -153,6 +155,18 @@ Global
 		{24014388-1031-4B6A-9AF8-2423479B4419}.Release|x64.Build.0 = Release|Any CPU
 		{24014388-1031-4B6A-9AF8-2423479B4419}.Release|x86.ActiveCfg = Release|Any CPU
 		{24014388-1031-4B6A-9AF8-2423479B4419}.Release|x86.Build.0 = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|x64.Build.0 = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Debug|x86.Build.0 = Debug|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|x64.ActiveCfg = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|x64.Build.0 = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|x86.ActiveCfg = Release|Any CPU
+		{39293EA5-EA70-4AB3-9518-AFA25A070C75}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
