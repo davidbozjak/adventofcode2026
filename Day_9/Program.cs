@@ -16,9 +16,9 @@ Console.WriteLine($"Part 1: {GetPrintingCost(tileWorld.WorldObjects)}");
 
 // Part 2: 
 // For a random tile that has only 2 selections to do, pick one at random and then follow the path.
-// - If it makes a loop that is shorter than the whole loop then mark the other path as parmanent.
-// - If you hit another tile that needs two more decisions abort
-// Continue until all are done
+// - if it makes the full loop, we are done
+// - if it makes a shorter loop, and the loop ends adjacent to where we started - permanently remove this possibility
+// Continue until one long full path exists
 
 int totalPathLength = tileWorld.WorldObjects.Count(w => w.CharRepresentation != '#');
 
@@ -127,79 +127,14 @@ IWorldObject? FollowPathUntilFork(IWorldObject startPoint, IWorldObject firstTil
 
             return tileOnMap;    
         }
-        else if (tileOnMap.CharRepresentation == '|')
+        else
         {
-            if (prev.Position == current.Up())
-            {
-                queue.Enqueue((current.Down(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Down())
-            {
-                queue.Enqueue((current.Up(), tileOnMap), 0);
-            }
-            else throw new Exception();
+            var nextTiles = tileOnMap.GetNextTiles();
+            if (nextTiles.Count() != 2) throw new Exception();
+
+            var next = nextTiles.First(w => w.Position != prev.Position);
+            queue.Enqueue((next.Position, tileOnMap), 0);
         }
-        else if (tileOnMap.CharRepresentation == '-')
-        {
-            if (prev.Position == current.Left())
-            {
-                queue.Enqueue((current.Right(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Right())
-            {
-                queue.Enqueue((current.Left(), tileOnMap), 0);
-            }
-            else throw new Exception();
-        }
-        else if (tileOnMap.CharRepresentation == 'F')
-        {
-            if (prev.Position == current.Right())
-            {
-                queue.Enqueue((current.Down(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Down())
-            {
-                queue.Enqueue((current.Right(), tileOnMap), 0);
-            }
-            else throw new Exception();
-        }
-        else if (tileOnMap.CharRepresentation == '7')
-        {
-            if (prev.Position == current.Left())
-            {
-                queue.Enqueue((current.Down(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Down())
-            {
-                queue.Enqueue((current.Left(), tileOnMap), 0);
-            }
-            else throw new Exception();
-        }
-        else if (tileOnMap.CharRepresentation == 'L')
-        {
-            if (prev.Position == current.Right())
-            {
-                queue.Enqueue((current.Up(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Up())
-            {
-                queue.Enqueue((current.Right(), tileOnMap), 0);
-            }
-            else throw new Exception();
-        }
-        else if (tileOnMap.CharRepresentation == 'J')
-        {
-            if (prev.Position == current.Left())
-            {
-                queue.Enqueue((current.Up(), tileOnMap), 0);
-            }
-            else if (prev.Position == current.Up())
-            {
-                queue.Enqueue((current.Left(), tileOnMap), 0);
-            }
-            else throw new Exception();
-        }
-        else throw new Exception();
     }
 
     throw new Exception();
@@ -269,6 +204,7 @@ class CircuitTile : Tile
 
     public override char CharRepresentation => this.c;
 
+    private HashSet<CircuitTile>? finalNextTiles = null;
     public List<char> RemainingOptions = ['|', '-', 'F', '7', 'L', 'J'];
 
     public char SelectedPath
@@ -289,13 +225,16 @@ class CircuitTile : Tile
 
         if (this.c != '.')
         {
-            this.RemainingOptions.Clear();
+            this.SelectedPath = this.c;
         }
     }
 
     public bool UpdateShape()
     {
         if (!this.IsTraversable)
+            return false;
+
+        if (this._done)
             return false;
 
         var assignedTiles = this.TraversibleNeighbours
@@ -404,14 +343,25 @@ class CircuitTile : Tile
 
     public IEnumerable<CircuitTile> GetNextTiles()
     {
-        var next = new HashSet<CircuitTile>();
+        if (this.finalNextTiles != null)
+            return finalNextTiles;
 
-        foreach (var option in this.RemainingOptions)
+        if (this._done)
         {
-            next.AddRange(this.GetNextTiles(option));
+            this.finalNextTiles = this.GetNextTiles(this.SelectedPath).ToHashSet();
+            return finalNextTiles;
         }
+        else
+        {
+            var next = new HashSet<CircuitTile>();
 
-        return next;
+            foreach (var option in this.RemainingOptions)
+            {
+                next.AddRange(this.GetNextTiles(option));
+            }
+
+            return next;
+        }
     }
 
     public IEnumerable<CircuitTile> GetNextTiles(char option)
@@ -456,16 +406,4 @@ class CircuitTile : Tile
 
         return next;
     }
-}
-
-
-
-record PathTile(Point Position, char CharRepresentation) : IWorldObject
-{
-    public int Z => 1;
-}
-
-record BranchTile(Point Position, char CharRepresentation) : IWorldObject
-{
-    public int Z => 1;
 }
