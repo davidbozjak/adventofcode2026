@@ -26,6 +26,22 @@ public static class ListExtenstions
         return true;
     }
 
+    public static bool AddRange<T>(this HashSet<T> set, IEnumerable<T> elements)
+        where T : class
+    {
+        bool any = false;
+
+        foreach(var element in elements)
+        {
+            if (set.Add(element))
+            {
+                any = true;
+            }
+        }
+
+        return any;
+    }
+
     public static IEnumerable<IList<T>> PermuteList<T>(this IList<T> sequence)
     {
         return Permute(sequence, 0, sequence.Count);
